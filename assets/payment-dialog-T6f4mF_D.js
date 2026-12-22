@@ -7,14 +7,14 @@ import{a as e,n as t,t as n}from"./jsx-runtime-CXCudH8Z.js";import{B as r,u as i
   body { padding: 2mm; color: #000; background: #fff; font-size: 12px; line-height: 1.4; word-break: break-word; overflow-wrap: anywhere; }
   .header { text-align: center; margin-bottom: 8px; }
   .brand-name { font-size: 26px; font-weight: 900; letter-spacing: 3px; margin: 0; }
-  .brand-sub { font-size: 9px; letter-spacing: 2px; margin-bottom: 6px; }
+  .brand-sub { font-size: 10px; letter-spacing: 1.5px; font-weight: 700; margin-bottom: 6px; }
   .top-badges { display: flex; justify-content: space-between; gap: 4px; margin-bottom: 4px; }
-  .badge { background: #333; color: #fff; font-weight: bold; padding: 2px 6px; font-size: 12px; flex: 1; text-align: center; }
+  .badge { background: #fff; color: #000; border: 1px solid #000; font-weight: bold; padding: 2px 6px; font-size: 12px; flex: 1; text-align: center; }
   .date-row { display: flex; justify-content: space-between; font-size: 11px; font-weight: bold; margin-bottom: 8px; border-bottom: 1px dashed #000; padding-bottom: 4px; }
   .tier-line { text-align: center; font-size: 11px; font-weight: bold; border: 1px solid #000; padding: 1px 0; margin-bottom: 6px; }
   .info-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 8px; }
   .info-table td { padding: 3px 4px; vertical-align: top; font-size: 12px; }
-  .info-label { background: #333; color: #fff; font-weight: bold; width: 40%; text-align: center; border: 1px solid #fff; white-space: nowrap; }
+  .info-label { background: #fff; color: #000; font-weight: bold; width: 40%; text-align: center; border: 1px solid #000; white-space: nowrap; }
   .info-val { font-weight: bold; width: 60%; text-align: right; }
   .items-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 8px; border-top: 1px solid #000; border-bottom: 1px solid #000; }
   .items-table th, .items-table td { padding: 4px 2px; text-align: center; font-size: 11px; white-space: normal; }
@@ -24,7 +24,7 @@ import{a as e,n as t,t as n}from"./jsx-runtime-CXCudH8Z.js";import{B as r,u as i
   .tafqeet { text-align: center; font-weight: bold; font-size: 12px; margin: 6px 0; padding: 4px 0; border-top: 1px dashed #000; border-bottom: 1px dashed #000; }
   .shipping-box { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 8px 0; }
   .shipping-box td { border: 1px solid #000; padding: 4px; text-align: center; font-weight: bold; font-size: 12px; }
-  .shipping-box .lbl { background: #333; color: #fff; width: 55%; }
+  .shipping-box .lbl { background: #fff; color: #000; width: 55%; }
   .pay-line { text-align: center; font-weight: bold; font-size: 11px; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 4px 0; margin: 6px 0; }
   .policy { font-size: 10px; text-align: center; margin-top: 8px; border-top: 1px dashed #000; padding-top: 6px; }
   .footer { text-align: center; font-size: 10px; margin-top: 8px; border-top: 1px solid #000; padding-top: 6px; direction: ltr; }
@@ -44,6 +44,7 @@ import{a as e,n as t,t as n}from"./jsx-runtime-CXCudH8Z.js";import{B as r,u as i
     ${e.price_tier===`wholesale`?`<div class="tier-line">أسعار جملة</div>`:``}
   </div>
   <table class="info-table">
+    <tr><td class="info-label">اسم العميل :</td><td class="info-val">${H(e.customer_name||`—`)}</td></tr>
     <tr><td class="info-label">البائع :</td><td class="info-val">${H(e.seller_name||`—`)}</td></tr>
     <tr><td class="info-label">شركة الشحن :</td><td class="info-val">${H(e.shipping_company||`—`)}</td></tr>
     <tr><td class="info-label">عنوان العميل :</td><td class="info-val">${H(e.customer_address||`—`)}</td></tr>
