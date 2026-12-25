@@ -1,0 +1,1 @@
+var e=`/aura-staging/preview/assets/aura-logo-CPbW_IL8.png`;export{e as t};
