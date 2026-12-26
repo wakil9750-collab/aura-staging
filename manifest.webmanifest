@@ -1,0 +1,25 @@
+{
+  "id": "/aura-staging/",
+  "name": "هجابي — نقطة البيع",
+  "short_name": "هجابي",
+  "description": "نقطة البيع والطلبات والمخزون والتقارير — تطبيق المحل",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/aura-staging/pos",
+  "scope": "/aura-staging/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#292329",
+  "theme_color": "#292329",
+  "icons": [
+    { "src": "/aura-staging/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/aura-staging/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/aura-staging/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "نقطة البيع", "short_name": "بيع", "url": "/aura-staging/pos" },
+    { "name": "الطلبات", "short_name": "طلبات", "url": "/aura-staging/orders" },
+    { "name": "التقارير", "short_name": "تقارير", "url": "/aura-staging/reports" }
+  ]
+}
