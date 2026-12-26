@@ -2,14 +2,16 @@
    Caches the app shell so the till opens instantly and survives a dropped line.
    Never touches Supabase or any other cross-origin API: sales and data stay live. */
 
-var VERSION = 'aura-shell-v5';
+/* The deploy step swaps CDTmYsKG for the build id in build.txt, so every deploy
+   gets a fresh cache name and a phone picks up the new shell on its next load. */
+var VERSION = 'aura-shell-CDTmYsKG';
 var BASE = '/aura-staging';
-var PATCHED = [BASE + '/assets/payment-dialog-BAjappDY.js', BASE + '/assets/pos-DZFDUZrm.js'];
+/* Empty on purpose: the fixes live in source now, so no chunk needs rewriting after a build.
+   Kept so a future deploy-time patch has a list to add to. */
+var PATCHED = [];
 
 var SHELL = [
   BASE + '/',
-  BASE + '/assets/payment-dialog-BAjappDY.js',
-  BASE + '/assets/pos-DZFDUZrm.js',
   BASE + '/index.html',
   BASE + '/manifest.webmanifest',
   BASE + '/pwa.css',
