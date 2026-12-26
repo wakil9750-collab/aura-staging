@@ -2,7 +2,7 @@
    Caches the app shell so the till opens instantly and survives a dropped line.
    Never touches Supabase or any other cross-origin API: sales and data stay live. */
 
-var VERSION = 'aura-shell-v2';
+var VERSION = 'aura-shell-v3';
 var BASE = '/aura-staging';
 var SHELL = [
   BASE + '/',
@@ -80,6 +80,14 @@ function networkFirst(request, navFallback) {
   });
 }
 
+/* my own shell files change with a deploy: skip the browser's HTTP cache for them
+   so a new build lands on the next load instead of waiting out the 10 minute max-age */
+function isShellFile(path) {
+  return path === BASE + '/pwa.js' || path === BASE + '/pwa.css' ||
+    path === BASE + '/manifest.webmanifest' || path === BASE + '/build.txt' ||
+    path === BASE + '/' || path === BASE + '/index.html';
+}
+
 /* serve from cache at once, refresh in the background */
 function staleWhileRevalidate(request) {
   return caches.match(request).then(function (hit) {
@@ -110,6 +118,10 @@ self.addEventListener('fetch', function (event) {
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request, BASE + '/index.html'));
+    return;
+  }
+  if (isShellFile(url.pathname)) {
+    event.respondWith(networkFirst(new Request(request.url, { cache: 'reload', mode: 'same-origin', credentials: 'same-origin' })));
     return;
   }
   if (isAsset(url.pathname)) {
