@@ -2,13 +2,14 @@
    Caches the app shell so the till opens instantly and survives a dropped line.
    Never touches Supabase or any other cross-origin API: sales and data stay live. */
 
-var VERSION = 'aura-shell-v4';
+var VERSION = 'aura-shell-v5';
 var BASE = '/aura-staging';
-var PATCHED = [BASE + '/assets/payment-dialog-BAjappDY.js'];
+var PATCHED = [BASE + '/assets/payment-dialog-BAjappDY.js', BASE + '/assets/pos-DZFDUZrm.js'];
 
 var SHELL = [
   BASE + '/',
   BASE + '/assets/payment-dialog-BAjappDY.js',
+  BASE + '/assets/pos-DZFDUZrm.js',
   BASE + '/index.html',
   BASE + '/manifest.webmanifest',
   BASE + '/pwa.css',
