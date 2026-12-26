@@ -77,6 +77,16 @@ html {
 }
 
 /* ---------------- install card ---------------- */
+@media (min-width: 1024px) {
+  #hb-install { display: none !important; }
+}
+
+@media (max-width: 1023px) {
+  html.hb-install-on .fixed.inset-x-4.bottom-12 {
+    bottom: calc(var(--hb-tab-h) + var(--hb-tab-safe) + 92px) !important;
+  }
+}
+
 #hb-install {
   position: fixed;
   inset-inline: 12px;

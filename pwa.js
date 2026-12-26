@@ -144,10 +144,14 @@
       return t && (Date.now() - t) < DISMISS_MS;
     } catch (e) { return false; }
   }
-  function dismiss() {
-    try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+  function hide() {
     var el = document.getElementById('hb-install');
     if (el) el.remove();
+    html.classList.remove('hb-install-on');
+  }
+  function dismiss() {
+    try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
+    hide();
   }
 
   function showInstall(kind) {
@@ -166,6 +170,8 @@
         '<button class="hb-install-x" aria-label="إغلاق">×</button>';
     }
     document.body.appendChild(el);
+    html.classList.add('hb-install-on');
+    setTimeout(hide, 22000);
     el.querySelector('.hb-install-x').addEventListener('click', dismiss);
     var goBtn = el.querySelector('.hb-install-go');
     if (goBtn) {
